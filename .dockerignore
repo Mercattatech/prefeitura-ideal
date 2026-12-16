@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.sqlite3
+*.db
+.git/
+.gitignore
+.env
+.venv/
+legacy_portatil/
+backups/
+dados/
+*.bat
+*.txt
+*.md

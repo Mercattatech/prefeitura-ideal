@@ -1,0 +1,10 @@
+BAURUTRAC 0.19.1 - Ideal Engenharia
+
+1. Encerre todos os servidores BAURUTRAC antes de atualizar.
+2. No Windows, copie a pasta inteira %LOCALAPPDATA%\BAURUTRAC para um local seguro, com o servidor parado. Nao apague nem substitua o banco baurutrac.sqlite3. A nova versao usa o mesmo caminho e cria backup SQLite automatico antes da nova tabela de auditoria. Preserve tambem os arquivos de laboratorio.
+3. Extraia este ZIP em uma pasta nova. Execute INICIAR.bat ou INICIAR_WIFI.bat conforme a configuracao anterior. Use o mesmo usuario Windows e login BAURUTRAC. Confira os cadastros existentes antes de alterar dados.
+4. Em Custos e manutencao > Manutencao preventiva, filtre ABC1D23 e confira o odometro atual. Em ambiente de teste, registre 49500 e 50000 se nao forem inferiores ao valor existente. Caso sejam inferiores, confira a mensagem; nao reduza artificialmente o odometro. Confira o historico e a Central de alertas (plano de teste com vencimento em 50000 km).
+5. Teste valor inferior, campo vazio e conta de gestor (somente leitura). Reinicie e confira persistencia. Teste OS, PDF, simuladores e demais modulos no notebook e celular.
+6. Auditoria registra insercoes e atualizacoes do odometro a partir desta revisao, inclusive checklist, reserva e manutencao concluida. Nao reconstrui historico anterior. Nenhum dado real foi usado no teste automatizado.
+7. Se precisar voltar, encerre o servidor e execute a versao anterior. Nao restaure backup sem avaliar registros posteriores; a restauracao pode perde-los. Mantenha copia do banco atual.
+8. Teste automatizado: python test_0191.py (usa pasta temporaria isolada). Validacao comercial e J16 Ultra pendentes. Nao avancar para 0.20.0 antes de aprovar.

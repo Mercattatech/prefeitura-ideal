@@ -1,0 +1,88 @@
+BAURUTRAC 0.11.4 - Correcao de reservas
+Feche o servidor anterior. Extraia todos os arquivos e execute INICIAR.bat ou INICIAR_WIFI.bat. Banco preservado e backup automatico. Motoristas ativos autorizados filtrados por veiculo; autorizacao vigente validada no servidor. Conflitos de veiculo e motorista separados. Ambiente de teste. OS criada posteriormente ainda nao verifica reservas. Mensagens de erro ainda em pagina separada.
+
+0.11.4 - Solicitacoes de veiculos pelo celular. Motorista envia pedido e consulta decisao; administrador aprova ou recusa. Aprovacao gera reserva em transacao unica, com verificacao de autorizacao, disponibilidade e conflitos. Documentos e categoria exigem conferencia manual registrada; nao ha validacao oficial ou bloqueio fisico. Notificacao interna por consulta da pagina, sem push. Pedidos pendentes nao bloqueiam agenda. Use somente dados ficticios. Testes HTTP locais de aprovacao, conflito e recusa realizados em banco separado. Testar no notebook e celular. Acesso gestor nesta versao usa admin; perfil delegado por cliente ainda pendente.
+
+0.11.6: retirada e retorno vinculados a reserva de solicitacao autorizada, pelo motorista. Checklist por modelo, odometro, utilizacao e historico na agenda. Ambiente simulado permite retirada antecipada para teste. Sem acionamento fisico. Saida nao conforme deve ser registrada separadamente no modulo Checklist. Retorno nao conforme mantem restricao administrativa. Testar antes de uso real.
+
+0.11.6: retirada somente no periodo reservado (Brasilia); checklist por categoria, odometro rotulado e comparativo de saida/retorno. Para testar, crie reserva vigente.
+
+0.11.7: interface do motorista com campos verticais, rotulos permanentes e largura integral em telas pequenas; motorista identificado pela conta no checklist avulso, com validacao existente no servidor. Sem alteracao de esquema. Testar em 350 e 400 px e no celular real.
+
+0.11.9: Portal do Motorista com seis atalhos, indicadores, ultima solicitacao, consultas de reservas vinculadas a solicitacoes e decisoes do gestor. Checklist avulso de saida/retorno separado do checklist vinculado a reserva. Datas previstas em formato brasileiro nas OS e solicitacoes. Sem alteracao de esquema. Avisos por consulta, sem push. Testar no navegador e celular real.
+
+0.11.9: comunicados internos individuais ou por cliente, prioridade, confirmacao de leitura e historico. Ambiente de teste HTTP.
+
+0.12.0: comunicados individuais e coletivos por cliente (recurso preservado), prioridades Normal/Importante/Urgente, filtros e indicadores por destinatario, OS opcional do mesmo cliente, impressao filtrada. Alta historica preservada. Testes de renderizacao e filtros em banco isolado; validar envio e leitura no navegador. Sem push ou SMS.
+
+0.12.2: Mensagens dos motoristas. Acesso pelo menu do administrador ou Comunicados no portal do motorista. Teste local, sem notificacoes externas.
+
+0.12.2: painel com atalhos, indicadores coloridos e menu agrupado. Atalhos abrem módulos completos, sem transferir filtros. Sem alteração de esquema nesta revisão.
+
+0.12.3: filtros de comunicacao e indicadores de OS, lista de OS expansivel com pesquisa e paginacao de 20 registros, contraste e cores de situacao. Testes HTTP em banco separado; validar no notebook e celular. Sem alteracao de esquema nesta revisao.
+
+0.12.4: cores de situacao em relatorios e indicadores de OS, datas previstas brasileiras nas tabelas, retorno ao painel, botoes e contraste. Sem alteracao de esquema. Validar visual e impressao no navegador.
+
+0.12.5: Painel OS com indicadores clicaveis, preservando cliente, veiculo, motorista e periodo. Indicadores mostram conjunto antes do filtro de situacao; lista e taxa de conclusao mostram resultado filtrado. Relatorio individual direto. Contraste reforcado. Sem alteracao de esquema. Validacao de sintaxe e inicializacao em banco isolado; testar navegador e impressao.
+
+0.12.6: relatorio individual com situacao, atraso calculado em Brasilia, retorno ao painel preservando filtros quando aberto pelo painel, e comandos ocultos na impressao. Sem mudanca de esquema. Validar no navegador.
+
+0.12.8: identidade visual GESTAO DE FROTAS, inclusive login, portal, relatorios e rodapes. Nome e logotipo PNG por cliente em Cadastros > Clientes, configuracao exclusiva do administrador. Relatorio individual de OS usa identidade do cliente da OS; cabecalho geral usa identidade da conta vinculada, administrador central permanece neutro. Banco e nome interno BAURUTRAC preservados. Backup automatico antes da migracao. Use somente logotipos autorizados. Testar impressao, login e isolamento no notebook. Ambiente HTTP de teste, sem dados reais.
+
+0.12.8: administracao de contas, redefinicao de senha, ativacao e desativacao, revogacao de sessoes e historico. Perfis existentes preservados. Ambiente de teste; auditoria integral de isolamento e HTTPS pendentes.
+
+0.13.0 - Interface de permissoes: formularios POST de gestores filtrados pela mesma regra do servidor. Consulta preserva filtros e relatorios; criar OS exige nivel 2, alterar situacao e vincular cerca nivel 3. Testes unitarios dos tres niveis e sintaxe realizados; validar no navegador e celular. HTTP local, somente dados ficticios.
+
+0.13.1 - Menu retratil em telas ate 800px, formularios de OS adaptados, aviso de permissao destacado e retorno a OS atualizada com detalhes abertos. Limpar filtros para voltar a lista completa. Sem alteracao nas regras de acesso ou no esquema de dados. Validacao de sintaxe; testar visualmente no celular e notebook. HTTP local, somente dados ficticios.
+
+0.14.0 - Captura TCP experimental separada, somente loopback 8791. Execute CAPTURAR_J16.bat e depois TESTAR_CAPTURA.bat. Administracao > Comunicacao de rastreadores. Sem ACK, sem decodificacao, sem alteracao de posicoes. Nao abrir portas externas. Parametros M2M complementares e integracao real pendentes.
+
+0.14.1: central de captura no menu Comunicacao, indicadores dos eventos retidos,
+cartoes responsivos, exportacao CSV e indicacao preliminar de prefixos.
+Mantem o banco de captura 0140 e o receptor local sem ACK.
+APN e conectividade externa ainda pendentes; nao abrir portas.
+
+0.14.2: cadastro tecnico M2M em Comunicacao de rastreadores, somente administrador. Nao programa equipamento. DIAGNOSTICO_REDE.bat apenas consulta rede local. Nao abrir portas.
+
+0.14.3 - Preparacao Linux / nuvem (laboratorio)
+Windows: mesmos arquivos BAT. Linux: sh iniciar_linux.sh e, em outro terminal, sh capturar_linux.sh. Python 3.10+; sem dependencias externas adicionais. Ambos devem executar com o mesmo usuario e LOCALAPPDATA, se definido. Por padrao Linux usa ~/BAURUTRAC. Preserve o banco operacional e o banco de captura com backup antes de migrar; nao copie SQLite enquanto estiver em escrita.
+BAURUTRAC_CAPTURE_HOST e BAURUTRAC_CAPTURE_PORT configuram a captura (padrao 127.0.0.1:8791). Use os mesmos valores nos processos web e captura. Bind nao local exige BAURUTRAC_CAPTURE_EXTERNAL=1, reservado a futura implantacao controlada. Nao habilite agora. O receptor JSON de simulacao continua separado. Nenhum ACK de aplicacao J16 ou posicao real e produzido pela captura. O painel mostra configuracao e historico, nao prova disponibilidade atual. Prefixos GT06 sao apenas indicios.
+Linux permanece em loopback; acesso externo web requer proxy HTTPS, revisao de autenticacao/hosts, firewall, supervisao e testes de seguranca. Nao publicar a interface HTTP nem o receptor experimental. Sem servidor contratado ou configurado nesta versao.
+
+0.14.4 - Laboratorio GT06: verifica prefixo, comprimento, terminador e CRC-16/X25 de fragmentos individuais; tipos candidatos de login, localizacao e heartbeat. Nao remonta TCP, nao autentica dispositivo, nao decodifica coordenadas nem envia ACK. Amostras artificiais continuam identificadas. ANALISAR_CSV.bat ou python gt06_lab.py entrada.csv saida.csv analisa exportacao local/remota em novo CSV separado, sem gravar bancos. Origem importada nao verificada. Use arquivos de teste sem dados pessoais. Configuracao externa existente preservada; nao habilitar acesso externo antes de revisar firewall, autenticacao, limites de conexao e infraestrutura. Nenhum VPS contratado. Testar navegador e equipamento real posteriormente.
+
+0.14.5 - TESTAR_GT06.bat: laboratorio offline com quadros sinteticos GT06 classico, CRC, remontagem de fragmentos em memoria, login BCD, GPS e heartbeat, ACK calculado mas nunca transmitido. Nao altera captura TCP existente, nem bancos. Variante J16 real ainda nao confirmada.
+
+0.14.6: iniciar CAPTURAR_J16 e executar TESTAR_TCP_GT06 em outra janela. Consultar Comunicacao de rastreadores. Quadros candidatos remontados por conexao, sem ACK enviado e sem gravar posicoes. Dados sinteticos, origem nao autenticada.
+
+0.14.8 - ACK LAB: encerre a captura anterior, execute INICIAR_ACK_LAB.bat e depois TESTAR_ACK.bat em outra janela. Somente loopback, dois IMEIs ficticios permitidos, ACK de login e heartbeat, sem ACK GPS, rejeicao CRC e heartbeat sem login. Ate oito conexoes simultaneas, limites de leitura e tempo. Eventos TX no mesmo banco separado de captura; painel mostra contagem e bytes TX dos eventos retidos, nao latencia. CAPTURAR_J16 continua passivo por padrao. TESTAR_TCP_GT06 continua destinado ao modo passivo. Nenhum protocolo real confirmado, nao abrir portas. Sem mudanca de esquema operacional. Validar interface no notebook.
+
+0.14.8: Administracao > Simulador de rastreadores. Iniciar INICIAR_ACK_LAB antes de transmitir. Historico separado vehicle_lab_0148.sqlite3; ignicao e tensao somente metadados locais. Sem sinal nao transmite. IMEI ficticio fixo; sem posicoes operacionais.
+
+0.14.9: Administracao > Monitoramento de laboratorio. Mapa de ruas (internet), diagrama offline, filtro por veiculo, historico dos ultimos 200 eventos, distancia parcial sem atravessar falhas ou intervalos superiores a 5 minutos, atualizacao opcional a cada 15 segundos e impressao. Preserva vehicle_lab_0148.sqlite3. Dados exclusivamente simulados; sem integracao operacional ou OS nesta revisao. Validar navegador e impressao.
+
+0.15.0 - Demonstracao de OS (administracao central)
+Selecione uma OS ficticia em Administracao > Demonstracao de OS.
+Reiniciar, Anterior, Proxima etapa e Cenario completo permitem navegar por nove eventos predefinidos. Mapa e diagrama, distancia geometrica e impressao. Nao transmite TCP, nao grava eventos operacionais, nao altera a OS de referencia. O roteiro nao e uma rota viaria real. Fotos nao incluidas. O simulador TCP anterior permanece independente.
+
+0.16.0 - Simulador automatico de frota (Administracao central)
+Tres veiculos ficticios, nove etapas, relogio acelerado, iniciar/pausar/avancar/reiniciar, mapa e diagrama offline, eventos de ignicao, velocidade, perda e retomada de sinal e roteiro de OS ficticia. Exportacao CSV dos eventos e impressao. Estado apenas na pagina, descartado ao sair. Nao grava banco operacional, nao transmite TCP, nao altera OS real. Distancia geometrica aproximada sem atravessar falhas. Mapa de ruas depende de internet. Preserva os modulos anteriores e o banco existente; backup automatico na inicializacao. Validacao de sintaxe Python/JavaScript e acesso HTTP administrativo em banco isolado; teste visual e de interacao no notebook pendente. Nao utilizar dados reais nesta fase.
+
+0.16.1 - Relatorio demonstrativo de OS
+Administracao > Demonstracao de OS > selecionar OS ficticia > Relatorio completo / PDF (9 eventos).
+Na nova aba, Imprimir / Salvar PDF; A4 retrato, escala 100%, desativar cabecalhos e rodapes do navegador.
+Mapa vetorial unico, independente de internet. Indicadores: 205 min operacionais, 145 min de servico, 70,7% de produtividade temporal no cenario completo. Campos de assinatura manual, sem registro de aceite digital.
+Simulador automatico de frota e relatorios operacionais anteriores preservados. Manter backup do banco antes de atualizar.
+
+0.17.0 - Demonstracao de alertas
+Administracao > Demonstracao de alertas. Cenario independente de 12 etapas, dados ficticios em memoria do navegador. Filtros, assumir, resolver, historico e CSV. Sem integracao operacional ou persistencia. Central de alertas anterior preservada.
+
+0.18.0 - Demonstracao documental
+Administracao > Demonstracao documental. Onze registros ficticios, data de referencia e antecedencia configuraveis, filtros, renovacao e providencias simuladas, historico, CSV e impressao. Sem persistencia ou notificacoes reais. Modulos operacionais existentes preservados.
+
+0.19.0 - Demonstracao de manutencao
+Administracao > Demonstracao de manutencao. Dados ficticios temporarios, sem gravacao no banco. Controle por km, horas e dias; abertura e conclusao, custos, filtros e CSV.
+
+0.19.1 - Correcao de odometro e auditoria. Consulte REVISAO_0191.txt.
+
+Versao 0.20.0: consulte REVISAO_0200.txt.

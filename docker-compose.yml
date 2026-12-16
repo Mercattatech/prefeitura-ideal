@@ -1,0 +1,71 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "8788"
+    environment:
+      SERVICE_FQDN_APP_8788: ${SERVICE_FQDN_APP_8788:-}
+      BAURUTRAC_PUBLIC_URL: ${SERVICE_FQDN_APP_8788:-}
+      DATABASE_URL: postgresql://${SERVICE_USER_POSTGRES:-baurutrac}:${SERVICE_PASSWORD_POSTGRES:-baurutrac_dev_password}@postgres:5432/${POSTGRES_DB:-baurutrac}
+      BAURUTRAC_BIND_HOST: 0.0.0.0
+      BAURUTRAC_PORT: 8788
+      BAURUTRAC_NO_BROWSER: "1"
+      BAURUTRAC_TRUST_PROXY: "1"
+      BAURUTRAC_ALLOW_REMOTE_SETUP: ${BAURUTRAC_ALLOW_REMOTE_SETUP:-1}
+      BAURUTRAC_ALLOWED_HOSTS: ${BAURUTRAC_ALLOWED_HOSTS:-}
+      BAURUTRAC_ADMIN_USER: ${BAURUTRAC_ADMIN_USER:-}
+      BAURUTRAC_ADMIN_PASSWORD: ${BAURUTRAC_ADMIN_PASSWORD:-}
+      BAURUTRAC_RX_HOST: ${BAURUTRAC_RX_HOST:-127.0.0.1}
+      BAURUTRAC_RX_PORT: ${BAURUTRAC_RX_PORT:-8790}
+      BAURUTRAC_CAPTURE_HOST: 0.0.0.0
+      BAURUTRAC_CAPTURE_CONNECT_HOST: capture
+      BAURUTRAC_CAPTURE_PORT: ${BAURUTRAC_CAPTURE_PORT:-8791}
+      BAURUTRAC_CAPTURE_EXTERNAL: "1"
+      TZ: America/Sao_Paulo
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8788/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  capture:
+    build: .
+    command: ["python3", "capture.py"]
+    restart: unless-stopped
+    ports:
+      - "${BAURUTRAC_CAPTURE_PORT:-8791}:8791"
+    environment:
+      DATABASE_URL: postgresql://${SERVICE_USER_POSTGRES:-baurutrac}:${SERVICE_PASSWORD_POSTGRES:-baurutrac_dev_password}@postgres:5432/${POSTGRES_DB:-baurutrac}
+      BAURUTRAC_CAPTURE_HOST: 0.0.0.0
+      BAURUTRAC_CAPTURE_PORT: 8791
+      BAURUTRAC_CAPTURE_EXTERNAL: "1"
+      BAURUTRAC_ACK_LAB: "0"
+      TZ: America/Sao_Paulo
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${SERVICE_USER_POSTGRES:-baurutrac}
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES:-baurutrac_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-baurutrac}
+      TZ: America/Sao_Paulo
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SERVICE_USER_POSTGRES:-baurutrac} -d ${POSTGRES_DB:-baurutrac}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:
